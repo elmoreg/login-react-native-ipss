@@ -17,8 +17,8 @@ export default function LoginScreen() {
     };
 
     const handleLogin = () => {
-        if (password !== '1234') {
-            setError("Contraseña Incorrecta");
+        if (password !== '1234' || email !== 'emg@nyn.cl') {
+            setError("Credenciales Inválidas!");
             return;
         }
         setError("");

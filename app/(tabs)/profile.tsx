@@ -2,11 +2,15 @@ import { StyleSheet } from 'react-native';
 
 import EditScreenInfo from '@/components/EditScreenInfo';
 import { Text, View } from '@/components/Themed';
+import { useGlobalSearchParams } from 'expo-router';
 
 export default function ProfileScreen() {
+
+  const {email} = useGlobalSearchParams<{email: string}>();
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Profile</Text>
+      <Text style={styles.title}>Perfil de: {email}</Text>
       <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
       <EditScreenInfo path="app/(tabs)/profile.tsx" />
     </View>
